@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novita - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Butterfly Background */
+        .butterfly-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .butterfly {
+            position: absolute;
+            opacity: 0.6;
+            font-size: 40px;
+        }
+
+        .butterfly:nth-child(1) {
+            animation: float 8s infinite ease-in-out;
+            left: 10%;
+            top: 20%;
+        }
+
+        .butterfly:nth-child(2) {
+            animation: float 10s infinite ease-in-out;
+            left: 80%;
+            top: 30%;
+            animation-delay: 1s;
+        }
+
+        .butterfly:nth-child(3) {
+            animation: float 12s infinite ease-in-out;
+            left: 50%;
+            top: 50%;
+            animation-delay: 2s;
+        }
+
+        .butterfly:nth-child(4) {
+            animation: float 9s infinite ease-in-out;
+            left: 20%;
+            top: 70%;
+            animation-delay: 3s;
+        }
+
+        .butterfly:nth-child(5) {
+            animation: float 11s infinite ease-in-out;
+            left: 85%;
+            top: 60%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(5deg);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        header {
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            text-align: center;
+            animation: zoomIn 1s ease-out;
+        }
+
+        .hero-content {
+            animation: scaleUp 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .about-text {
+            color: white;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        /* Profile Image */
+        .profile-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 5px solid #ffd700;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .profile-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            color: white;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .skill-card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            color: white;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .project-info p {
+            font-size: 16px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: white;
+        }
+
+        .contact-content h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #ffd700;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            font-size: 18px;
+        }
+
+        .contact-item a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .contact-info {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Butterfly Background -->
+    <div class="butterfly-bg">
+        <div class="butterfly">🦋</div>
+        <div class="butterfly">🦋</div>
+        <div class="butterfly">🦋</div>
+        <div class="butterfly">🦋</div>
+        <div class="butterfly">🦋</div>
+    </div>
+
+    <div class="container">
+        <!-- Header/Navigation -->
+        <header>
+            <div class="logo">Novita</div>
+            <nav>
+                <a href="#about">Tentang</a>
+                <a href="#skills">Keahlian</a>
+                <a href="#projects">Proyek</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Halo, Saya Novita</h1>
+                <p>Creative Developer & Designer</p>
+                <button class="cta-button" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Pelajari Lebih Lanjut</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <div class="profile-image-container">
+                    <img src="Screenshot 2026-04-25 081700.png" alt="Foto Novita" class="profile-image">
+                </div>
+                <div>
+                    <h3>👩‍💻 Siapa Saya?</h3>
+                    <p>Saya adalah seorang siswi dari kelas 11 dan masuk dalam rumpun kesehatan yang mempelajari ilmu-ilmu kesehatan dan alam,serta mempelajari ilmu sosial sebagai dasar saat terjun ke masyarakat.</p>
+                    <br>
+                    <h3>🎯 Tujuan Saya</h3>
+                    <p>Saya berdedikasi untuk terus belajar dan berkembang dalam industri teknologi. Tujuan saya adalah menciptakan produk yang memberikan nilai nyata dan mengubah cara orang berinteraksi dengan digital.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Keahlian Saya</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>💻 Web Development</h3>
+                    <p>HTML, CSS, JavaScript, React, dan teknologi web terkini untuk membangun aplikasi yang responsif dan dinamis.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🎨 UI/UX Design</h3>
+                    <p>Desain antarmuka yang intuitif dan pengalaman pengguna yang luar biasa dengan mempertimbangkan setiap detail.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>📱 Mobile Apps</h3>
+                    <p>Pengembangan aplikasi mobile yang modern dengan fokus pada performa dan user experience yang optimal.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🚀 Full Stack</h3>
+                    <p>Frontend dan backend development untuk menciptakan solusi lengkap dari konsep hingga produksi.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>📊 Data Analysis</h3>
+                    <p>Analisis data dan visualisasi untuk menghasilkan insights yang berguna bagi bisnis Anda.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>✨ Animation & Effects</h3>
+                    <p>Membuat animasi smooth dan efek visual yang memukau untuk meningkatkan engagement pengguna.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="section-title">Proyek Saya</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">📱</div>
+                    <div class="project-info">
+                        <h3>E-Commerce Platform</h3>
+                        <p>Platform belanja online modern dengan fitur lengkap dan desain yang user-friendly.</p>
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">Node.js</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">🎨</div>
+                    <div class="project-info">
+                        <h3>Design System</h3>
+                        <p>Sistem desain komprehensif untuk konsistensi visual dan pengembangan yang lebih cepat.</p>
+                        <span class="project-tag">Figma</span>
+                        <span class="project-tag">CSS</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">📊</div>
+                    <div class="project-info">
+                        <h3>Analytics Dashboard</h3>
+                        <p>Dashboard analytics interaktif untuk visualisasi data real-time yang mendalam.</p>
+                        <span class="project-tag">Vue.js</span>
+                        <span class="project-tag">Chart.js</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-content">
+                <h3>Mari Berkolaborasi! 🎉</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Email:</strong> <a href="mailto:novita@example.com">novita@example.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>LinkedIn:</strong> <a href="https://linkedin.com">linkedin.com/in/novita</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>GitHub:</strong> <a href="https://github.com">github.com/novita</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 Novita. Semua hak dilindungi. Dibuat dengan ❤️ dan animasi kupu-kupu ✨</p>
+        </footer>
+    </div>
+</body>
+</html>
